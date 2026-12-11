@@ -20,6 +20,11 @@
     var t=q('[data-teacher-title]');if(t&&d.teacher_name)t.textContent='Meet '+d.teacher_name;
     var p=q('[data-teacher-photo]');
     if(p&&d.teacher_photo){p.textContent='';p.style.padding='0';var i=h('img',null,{src:d.teacher_photo,alt:d.teacher_name||'Teacher'});i.style.cssText='width:100%;height:100%;object-fit:cover';p.appendChild(i);}
+    var hs=q('#highlights'),hl=q('#home-highlights');
+    if(hs&&hl&&d.highlights&&d.highlights.length){
+      hs.style.display='';hl.textContent='';
+      d.highlights.forEach(function(item){var c=h('div',null,{'class':'card'});c.appendChild(h('h3',item.title));c.appendChild(h('p',item.description));hl.appendChild(c);});
+    }
   }
 
   function subjects(subs){
@@ -57,13 +62,27 @@
     qa('#faq details').forEach(function(x){x.remove();});
     items.forEach(function(f){var d=h('details');d.appendChild(h('summary',f.question));d.appendChild(h('p',f.answer));w.appendChild(d);});
   }
+  function news(items){
+    var ns=q('#news'),ng=q('#home-news');if(!ns||!ng)return;
+    if(!items||!items.length){ns.style.display='none';return;}
+    ns.style.display='';ng.textContent='';
+    items.forEach(function(n){
+      var c=h('article',null,{'class':'card'});
+      if(n.image){var img=h('img',null,{src:n.image,alt:n.title||''});img.style.cssText='width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:12px';c.appendChild(img);}
+      if(n.date){var dt=new Date(n.date);if(!isNaN(dt))c.appendChild(h('small',dt.toLocaleDateString(),{style:'color:var(--ink2);display:block;margin-bottom:4px'}));}
+      c.appendChild(h('h3',n.title));
+      if(n.summary)c.appendChild(h('p',n.summary));
+      ng.appendChild(c);
+    });
+  }
 
-  Promise.all([get('site'),get('subjects'),get('timetable'),get('faq')]).then(function(d){
+  Promise.all([get('site'),get('subjects'),get('timetable'),get('faq'),get('news')]).then(function(d){
     try{
       if(d[0])site(d[0]);
       if(d[1]&&d[1].items)subjects(d[1].items);
       if(d[2]&&d[2].items)timetable(d[2].items);
       if(d[3]&&d[3].items)faq(d[3].items);
+      if(d[4]&&d[4].items)news(d[4].items);
     }catch(e){console.error('Content error',e);}
     var s=document.createElement('script');s.src='script.js';document.body.appendChild(s);
   });

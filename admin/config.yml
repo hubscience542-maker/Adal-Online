@@ -17,6 +17,15 @@ collections:
           - { label: Teacher name, name: teacher_name, widget: string, required: false }
           - { label: About the teacher (leave a blank line between paragraphs), name: teacher_bio, widget: text }
           - { label: Teacher photo, name: teacher_photo, widget: image, required: false }
+          - label: Homepage items (add or delete)
+            name: highlights
+            widget: list
+            label_singular: homepage item
+            summary: "{{fields.title}}"
+            required: false
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
   - name: subjects
     label: Subjects
     files:
@@ -71,3 +80,20 @@ collections:
             fields:
               - { label: Question, name: question, widget: string }
               - { label: Answer, name: answer, widget: text }
+  - name: news
+    label: School news
+    files:
+      - name: news
+        label: News items (add or delete)
+        file: content/news.json
+        fields:
+          - label: News items
+            name: items
+            widget: list
+            label_singular: news item
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Date, name: date, widget: datetime }
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: Summary, name: summary, widget: text }
