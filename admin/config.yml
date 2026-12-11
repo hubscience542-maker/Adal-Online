@@ -1,6 +1,5 @@
 backend:
-  name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # change this
+  name: git-gateway
   branch: main
 media_folder: images/uploads
 public_folder: /images/uploads

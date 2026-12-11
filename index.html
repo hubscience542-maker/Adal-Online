@@ -6,6 +6,7 @@
 <title>Your School Name | IGCSE online lessons</title>
 <meta name="description" content="IGCSE lessons you can pause, rewind and revisit, plus weekly live classes with your teacher.">
 <link rel="stylesheet" href="style.css">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
 <header>
@@ -128,5 +129,16 @@
   </div>
 </footer>
 <script src="content.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
 </body>
 </html>
