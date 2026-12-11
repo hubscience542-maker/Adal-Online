@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrol | Your School Name</title>
+<meta name="description" content="Enrol for IGCSE and GCSE Mathematics and Chemistry lessons.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Your School Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Log in</a>
+      <a class="btn" href="register.html">Sign up</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Enrol in a course</h1>
+    <p>Fill in the form and we will contact you to confirm your place and share the next steps.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <form class="form" data-mail="New enrolment">
+      <label for="n">Student full name</label>
+      <input id="n" type="text" name="Student name" required autocomplete="name">
+      <label for="c">Class</label>
+      <select id="c" name="Class" required>
+        <option value="">Choose class</option>
+        <option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Year 12</option><option>Year 13</option><option>Other</option>
+      </select>
+      <fieldset>
+        <legend>School type</legend>
+        <label class="opt"><input type="radio" name="School type" value="Cambridge IGCSE" required> Cambridge IGCSE</label>
+        <label class="opt"><input type="radio" name="School type" value="Edexcel IGCSE"> Edexcel IGCSE</label>
+        <label class="opt"><input type="radio" name="School type" value="GCSE"> GCSE</label>
+      </fieldset>
+      <fieldset data-subjects>
+        <legend>Subjects</legend>
+        <label class="opt"><input type="checkbox" name="Subjects" value="Mathematics"> Mathematics</label>
+        <label class="opt"><input type="checkbox" name="Subjects" value="Chemistry"> Chemistry</label>
+      </fieldset>
+      <label for="e">Email or phone number</label>
+      <input id="e" type="text" name="Contact" required autocomplete="email">
+      <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Send enrolment</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Your School Name</strong><br>IGCSE and GCSE online lessons</div>
+    <div><a href="about.html">About</a> &nbsp; <a href="subjects.html">Subjects</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Your School Name</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

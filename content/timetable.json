@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "subject": "Mathematics",
+      "day": "Monday",
+      "time": "5:00 pm"
+    },
+    {
+      "subject": "Chemistry",
+      "day": "Thursday",
+      "time": "5:00 pm"
+    }
+  ]
+}

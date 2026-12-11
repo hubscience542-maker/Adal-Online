@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Your School Name</title>
+<meta name="description" content="Log in to your learner account.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Your School Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Log in</a>
+      <a class="btn" href="register.html">Sign up</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="auth">
+  <div class="auth-side">
+    <h1>Welcome back</h1>
+    <p>Log in to carry on learning, whenever and wherever suits you.</p>
+    <ul>
+      <li>Pick up your lessons where you stopped</li>
+      <li>Join this week's live class</li>
+      <li>Track your progress and quiz scores</li>
+    </ul>
+  </div>
+  <div class="auth-main">
+    <form class="form login" id="login" action="/wp-login.php" method="post">
+      <h2>Log in</h2>
+      <label for="lu">Email or username</label>
+      <input id="lu" type="text" name="log" autocomplete="username">
+      <label for="lp">Password</label>
+      <div class="pw"><input id="lp" type="password" name="pwd" autocomplete="current-password"><button class="showpw" type="button" aria-controls="lp">Show</button></div>
+      <p class="warn" id="caps">Caps Lock is on.</p>
+      <label class="opt"><input type="checkbox" name="rememberme" value="forever"> Keep me logged in</label>
+      <input type="hidden" name="redirect_to" value="/dashboard/">
+      <button class="btn" type="submit">Log in</button>
+      <p class="status" role="status"></p>
+      <p class="note"><a href="/wp-login.php?action=lostpassword">Forgot your password?</a><br>New here? <a href="register.html">Create a free account</a></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Your School Name</strong><br>IGCSE and GCSE online lessons</div>
+    <div><a href="about.html">About</a> &nbsp; <a href="subjects.html">Subjects</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Your School Name</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

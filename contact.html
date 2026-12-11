@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | Your School Name</title>
+<meta name="description" content="Contact us by email or phone.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Your School Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Log in</a>
+      <a class="btn" href="register.html">Sign up</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Contact us</h1>
+    <p>Have a question about a subject, a class or enrolment? Send us a message and we will reply as soon as we can.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card"><h3>Email</h3><p class="big"><a data-email href="mailto:mahdiyussuf11@gmail.com">mahdiyussuf11@gmail.com</a></p><p>We reply to emails within one working day.</p></div>
+      <div class="card"><h3>Phone</h3><p class="big"><a data-phone href="tel:+254000000000">+254 000 000 000</a></p><p>Call or message us during class hours.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Send us a message</h2>
+    <form class="form" data-mail="New message from website">
+      <label for="cn">Your name</label>
+      <input id="cn" type="text" name="Name" required autocomplete="name">
+      <label for="ce">Email or phone number</label>
+      <input id="ce" type="text" name="Contact" required>
+      <label for="cm">Message</label>
+      <textarea id="cm" name="Message" rows="5" required></textarea>
+      <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Your School Name</strong><br>IGCSE and GCSE online lessons</div>
+    <div><a href="about.html">About</a> &nbsp; <a href="subjects.html">Subjects</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Your School Name</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

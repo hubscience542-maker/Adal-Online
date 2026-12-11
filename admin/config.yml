@@ -1,0 +1,74 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # change this
+  branch: main
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  - name: details
+    label: School details
+    files:
+      - name: site
+        label: School name, contact and teacher
+        file: content/site.json
+        fields:
+          - { label: School name, name: school_name, widget: string }
+          - { label: Contact email (enrolment and registration forms are sent here), name: email, widget: string }
+          - { label: Phone number, name: phone, widget: string }
+          - { label: Teacher name, name: teacher_name, widget: string, required: false }
+          - { label: About the teacher (leave a blank line between paragraphs), name: teacher_bio, widget: text }
+          - { label: Teacher photo, name: teacher_photo, widget: image, required: false }
+  - name: subjects
+    label: Subjects
+    files:
+      - name: subjects
+        label: Subjects (add or delete)
+        file: content/subjects.json
+        fields:
+          - label: Subjects
+            name: items
+            widget: list
+            label_singular: subject
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Subject name, name: title, widget: string }
+              - { label: Short description, name: description, widget: text }
+              - label: Offered for
+                name: levels
+                widget: select
+                multiple: true
+                options:
+                  - { label: Cambridge IGCSE, value: cambridge }
+                  - { label: Edexcel IGCSE, value: edexcel }
+                  - { label: GCSE, value: gcse }
+  - name: timetable
+    label: Live class timetable
+    files:
+      - name: timetable
+        label: Weekly live classes (add or delete)
+        file: content/timetable.json
+        fields:
+          - label: Classes
+            name: items
+            widget: list
+            label_singular: class
+            summary: "{{fields.subject}} - {{fields.day}} {{fields.time}}"
+            fields:
+              - { label: Subject, name: subject, widget: string }
+              - { label: Day, name: day, widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+              - { label: Time, name: time, widget: string, hint: "For example 5:00 pm" }
+  - name: faq
+    label: Questions students ask
+    files:
+      - name: faq
+        label: FAQ (add or delete)
+        file: content/faq.json
+        fields:
+          - label: Questions
+            name: items
+            widget: list
+            label_singular: question
+            summary: "{{fields.question}}"
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }

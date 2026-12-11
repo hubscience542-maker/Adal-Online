@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subjects | Your School Name</title>
+<meta name="description" content="IGCSE (Cambridge and Edexcel) and GCSE subjects taught with CCEA and Oak National Academy materials.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">Your School Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Log in</a>
+      <a class="btn" href="register.html">Sign up</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Our subjects</h1>
+    <p>We teach Cambridge IGCSE, Edexcel IGCSE and GCSE. Lessons use CCEA and Oak National Academy materials, explained step by step by your teacher.</p>
+    <div class="chips" role="group" aria-label="Filter by qualification">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="cambridge" aria-pressed="false">Cambridge IGCSE</button>
+      <button class="chip" data-filter="edexcel" aria-pressed="false">Edexcel IGCSE</button>
+      <button class="chip" data-filter="gcse" aria-pressed="false">GCSE</button>
+    </div>
+    <p id="count-msg" class="note" aria-live="polite">Showing 2 subjects</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="grid" id="subject-grid">
+      <article class="card" id="mathematics" data-levels="cambridge edexcel gcse"><h3>Mathematics</h3><ul class="tags"><li>Cambridge</li><li>Edexcel</li><li>GCSE</li></ul><p>Number, algebra, geometry, trigonometry and statistics. We rebuild the basics first, then work up to exam-style problems with every step shown.</p><a class="more" href="enrol.html?subject=Mathematics">Enrol</a></article>
+      
+      <article class="card" id="chemistry" data-levels="cambridge edexcel gcse"><h3>Chemistry</h3><ul class="tags"><li>Cambridge</li><li>Edexcel</li><li>GCSE</li></ul><p>Atoms, bonding, reactions and organic chemistry, taught one idea at a time, including the calculations that trip learners up.</p><a class="more" href="enrol.html?subject=Chemistry">Enrol</a></article>
+
+    </div>
+    <p class="note">Not sure which qualification or subject suits you? <a href="contact.html">Contact us</a> and we will help you choose.</p>
+  </div>
+</section>
+
+<section class="ctaband">
+  <div class="wrap">
+    <h2>How lessons are taught</h2>
+    <p>Each subject has recorded lessons, notes, practice questions and weekly live classes, all in your student dashboard.</p>
+    <div class="cta"><a class="btn" href="register.html">Create your account</a><a class="btn alt" href="about.html">About us</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Your School Name</strong><br>IGCSE and GCSE online lessons</div>
+    <div><a href="about.html">About</a> &nbsp; <a href="subjects.html">Subjects</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Your School Name</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>
