@@ -1,5 +1,5 @@
 backend:
-  name: git gateway
+  name: git-gateway
   repo: hubscience542-maker/Adal-Online
   branch: main
 media_folder: images/uploads
