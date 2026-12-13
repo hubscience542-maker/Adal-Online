@@ -1,0 +1,160 @@
+backend:
+  name: git-gateway
+  repo: hubscience542-maker/Adal-Online
+  branch: main
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  - name: details
+    label: School details
+    files:
+      - name: site
+        label: School name, contact and social links
+        file: content/site.json
+        fields:
+          - { label: School name, name: school_name, widget: string }
+          - { label: Contact email (enrolment and registration forms are sent here), name: email, widget: string }
+          - { label: Contact page email (messages from the Contact page are sent here), name: contact_email, widget: string, required: false }
+          - { label: Phone number, name: phone, widget: string }
+          - { label: WhatsApp number with country code (for example 254712345678), name: whatsapp, widget: string, required: false }
+          - { label: Facebook page link, name: facebook, widget: string, required: false }
+          - { label: TikTok page link, name: tiktok, widget: string, required: false }
+          - { label: YouTube channel link, name: youtube, widget: string, required: false }
+  - name: subjects
+    label: Subjects
+    label_singular: Subject
+    folder: content/subjects
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [title, date]
+    fields:
+      - { label: Subject or entry title, name: title, widget: string }
+      - label: Classification
+        name: category
+        widget: select
+        options: [Report, Article, Insight]
+        default: Article
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Offered for
+        name: levels
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Cambridge IGCSE, value: cambridge }
+          - { label: Edexcel IGCSE, value: edexcel }
+          - { label: GCSE, value: gcse }
+      - { label: "Show in the Courses menu and enrolment form (untick for news-style entries)", name: offered, widget: boolean, default: true, required: false }
+      - { label: Prose content, name: body, widget: markdown }
+  - name: courses
+    label: Courses
+    label_singular: Course
+    folder: content/courses
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    summary: "{{title}} ({{status}})"
+    sortable_fields: [title, date]
+    fields:
+      - { label: Course title, name: title, widget: string }
+      - { label: Status, name: status, widget: select, options: [Open, Incoming], default: Open }
+      - { label: Start date (for incoming courses), name: start_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - label: Classification
+        name: category
+        widget: select
+        options: [Report, Article, Insight]
+        default: Article
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Subject
+        name: subject
+        widget: relation
+        collection: subjects
+        search_fields: ["title"]
+        display_fields: ["title"]
+        value_field: "title"
+        required: false
+      - label: Offered for
+        name: levels
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Cambridge IGCSE, value: cambridge }
+          - { label: Edexcel IGCSE, value: edexcel }
+          - { label: GCSE, value: gcse }
+      - { label: Extra details (for example lessons or access period), name: details, widget: string, required: false }
+      - { label: Picture, name: image, widget: image, required: false }
+      - { label: Prose content, name: body, widget: markdown }
+  - name: updates
+    label: Updates
+    label_singular: Update
+    folder: content/updates
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [title, date]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Classification
+        name: category
+        widget: select
+        options: [Report, Article, Insight]
+        default: Article
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Author, name: author, widget: string, required: false }
+      - { label: Picture, name: image, widget: image, required: false }
+      - { label: Upload a file (PDF or document), name: file, widget: file, required: false }
+      - { label: Or link to read online, name: link, widget: string, required: false }
+      - { label: Prose content, name: body, widget: markdown }
+  - name: pastpapers
+    label: Past papers
+    label_singular: Past paper
+    folder: content/past-papers
+    create: true
+    extension: json
+    format: json
+    slug: "{{qualification}}-{{subject}}-{{exam_year}}-{{session}}-{{title}}"
+    summary: "{{exam_year}} {{subject}} {{title}}"
+    sortable_fields: [title, exam_year]
+    fields:
+      - { label: Title (for example Paper 2 Extended), name: title, widget: string }
+      - label: Subject
+        name: subject
+        widget: relation
+        collection: subjects
+        search_fields: ["title"]
+        display_fields: ["title"]
+        value_field: "title"
+      - label: Qualification
+        name: qualification
+        widget: select
+        options:
+          - { label: Cambridge IGCSE, value: cambridge }
+          - { label: Edexcel IGCSE, value: edexcel }
+          - { label: GCSE, value: gcse }
+      - { label: Year, name: exam_year, widget: number, value_type: int, min: 1990, max: 2100 }
+      - { label: Session, name: session, widget: select, options: [January, May/June, October/November, Specimen, Other], default: May/June }
+      - { label: Question paper (PDF), name: question_paper, widget: file, required: false }
+      - { label: Mark scheme (PDF), name: mark_scheme, widget: file, required: false }
+      - { label: Or link to the paper online, name: link, widget: string, required: false }
+  - name: faq
+    label: Questions students ask
+    files:
+      - name: faq
+        label: FAQ (add or delete)
+        file: content/faq.json
+        fields:
+          - label: Questions
+            name: items
+            widget: list
+            label_singular: question
+            summary: "{{fields.question}}"
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }

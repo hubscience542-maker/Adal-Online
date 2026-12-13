@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask AI | Adal Online</title>
+<meta name="description" content="Ask the Adal Online AI assistant about our school, courses and your studies.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Adal Online</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li><a href="courses.html">All courses</a></li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="past-papers.html">Past papers</a>
+      <a href="updates.html">Updates</a>
+      <a href="ai.html">Ask AI</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
+        <ul class="menu">
+          <li><a href="account.html#login">Log in</a></li>
+          <li><a href="account.html#signup">Sign up free</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Ask the Adal AI</h1>
+    <p>Ask about our school, courses, past papers or updates, or request help with a topic. Questions about this website are answered from the website itself. Other questions are answered from general knowledge and information available online.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="chat">
+      <div class="chat-top"><span id="ai-status" class="ai-status">Checking the assistant...</span><button type="button" id="new-chat" class="linkbtn">New chat</button></div>
+      <div class="msgs" id="msgs" aria-live="polite"><div class="msg ai"><div class="bub ai">Hello, I am the Adal Online assistant. How may I help you today?</div></div></div>
+      <div class="suggests">
+        <button class="suggest" type="button" data-ask="Which courses do you offer?">Which courses do you offer?</button>
+        <button class="suggest" type="button" data-ask="How do I enrol?">How do I enrol?</button>
+        <button class="suggest" type="button" data-ask="What are the latest updates?">Latest updates</button>
+        <button class="suggest" type="button" data-ask="Which past papers are available?">Past papers</button>
+        <button class="suggest" type="button" data-ask="Explain Pythagoras' theorem simply.">Explain Pythagoras' theorem</button>
+        <button class="suggest" type="button" data-ask="What is a covalent bond?">What is a covalent bond?</button>
+      </div>
+      <form id="ask">
+        <label for="q" class="sr">Your question</label>
+        <textarea id="q" rows="2" maxlength="1000" placeholder="Type your question here..." required></textarea>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+    <p class="note">The assistant can make mistakes. Please check important details with your teacher, and never share personal information such as passwords.</p>
+  </div>
+</section>
+<script src="ai.js"></script>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Adal Online</strong><br>IGCSE and GCSE online lessons
+      <p class="social"><a data-social="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a data-social="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a data-social="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+    <div><a href="about.html">About</a> &nbsp; <a href="updates.html">Updates</a> &nbsp; <a href="past-papers.html">Past papers</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Adal Online</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "question": "Which exam board do the lessons follow?",
+      "answer": "We teach Cambridge IGCSE, Edexcel IGCSE and GCSE. Choose your school type when you enrol."
+    },
+    {
+      "question": "Can I watch the lessons on my phone?",
+      "answer": "Yes. The site works on phones, tablets and computers."
+    },
+    {
+      "question": "How long can I access a course?",
+      "answer": "State your access period here, for example 12 months from enrolment."
+    },
+    {
+      "question": "What if I miss a live class?",
+      "answer": "Recordings are added to your course, so you can watch them any time."
+    },
+    {
+      "question": "How do I contact my teacher?",
+      "answer": "Ask questions in the live classes or send a message through the contact page."
+    }
+  ]
+}
