@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "title": "Mathematics full course",
+      "subject": "Mathematics",
+      "levels": [
+        "cambridge",
+        "edexcel",
+        "gcse"
+      ],
+      "description": "Every topic in the syllabus, from number and algebra to geometry and statistics, with worked examples, practice questions and past-paper solutions.",
+      "details": "Recorded lessons, notes and quizzes"
+    },
+    {
+      "title": "Chemistry full course",
+      "subject": "Chemistry",
+      "levels": [
+        "cambridge",
+        "edexcel",
+        "gcse"
+      ],
+      "description": "Atoms, bonding, reactions and organic chemistry explained one idea at a time, with calculation practice and exam-style questions.",
+      "details": "Recorded lessons, notes and quizzes"
+    }
+  ]
+}

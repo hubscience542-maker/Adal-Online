@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses | Adal Online</title>
+<meta name="description" content="Browse our IGCSE and GCSE courses.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Adal Online</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li><a href="courses.html">All courses</a></li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="past-papers.html">Past papers</a>
+      <a href="updates.html">Updates</a>
+      <a href="ai.html">Ask AI</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
+        <ul class="menu">
+          <li><a href="account.html#login">Log in</a></li>
+          <li><a href="account.html#signup">Sign up free</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Courses</h1>
+    <p>Browse our Cambridge IGCSE, Edexcel IGCSE and GCSE courses and enrol in the one that suits you.</p>
+    <div class="chips" role="group" aria-label="Filter by qualification">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="cambridge" aria-pressed="false">Cambridge IGCSE</button>
+      <button class="chip" data-filter="edexcel" aria-pressed="false">Edexcel IGCSE</button>
+      <button class="chip" data-filter="gcse" aria-pressed="false">GCSE</button>
+    </div>
+    <p id="count-msg" class="note" aria-live="polite"></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="grid" id="course-grid"><p>Courses are loading. If nothing appears, please refresh the page.</p></div>
+    <p class="note">Not sure which course suits you? <a href="contact.html">Contact us</a> and we will help you choose.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Adal Online</strong><br>IGCSE and GCSE online lessons
+      <p class="social"><a data-social="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a data-social="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a data-social="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+    <div><a href="about.html">About</a> &nbsp; <a href="updates.html">Updates</a> &nbsp; <a href="past-papers.html">Past papers</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Adal Online</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "title": "Mathematics",
+      "description": "Number, algebra, geometry, trigonometry and statistics. We rebuild the basics first, then work up to exam-style problems with every step shown.",
+      "levels": [
+        "cambridge",
+        "edexcel",
+        "gcse"
+      ]
+    },
+    {
+      "title": "Chemistry",
+      "description": "Atoms, bonding, reactions and organic chemistry, taught one idea at a time, including the calculations that trip learners up.",
+      "levels": [
+        "cambridge",
+        "edexcel",
+        "gcse"
+      ]
+    }
+  ]
+}
