@@ -11,6 +11,23 @@
   var L={cambridge:{label:'Cambridge IGCSE',short:'Cambridge'},edexcel:{label:'Edexcel IGCSE',short:'Edexcel'},gcse:{label:'GCSE',short:'GCSE'}};
   function enrol(s,l){return 'enrol.html?subject='+encodeURIComponent(s.title)+(l?'&type='+encodeURIComponent(L[l].label):'');}
 
+  // Sorts newest on top: by date if provided, otherwise reverses list order so newest entries appear first
+  function latestFirst(arr){
+    return arr.map(function(item,idx){return {item:item,idx:idx};}).sort(function(a,b){
+      var da=String(a.item.date||''),db=String(b.item.date||'');
+      if(da&&db&&da!==db)return db.localeCompare(da);
+      if(da&&!db)return -1;
+      if(!da&&db)return 1;
+      return b.idx-a.idx;
+    }).map(function(x){return x.item;});
+  }
+
+  function fmtDate(dStr){
+    if(!dStr)return '';
+    var d=new Date(dStr);
+    return isNaN(d)?dStr:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  }
+
   function site(d){
     window.SCHOOL_EMAIL=d.email||undefined;
     window.SCHOOL_CONTACT_EMAIL=d.contact_email||'hubscience542@gmail.com';
@@ -30,15 +47,26 @@
 
   function subjects(subs){
     subs.forEach(function(s){s.slug=slug(s.title);s.levels=s.levels||[];});
+    var sorted=latestFirst(subs);
     var g=q('#subject-grid');
-    if(g){g.textContent='';subs.forEach(function(s){
-      var a=h('article',null,{'class':'card',id:s.slug,'data-levels':s.levels.join(' ')});
-      a.appendChild(h('h3',s.title));
-      var ul=h('ul',null,{'class':'tags'});s.levels.forEach(function(l){if(L[l])ul.appendChild(h('li',L[l].short));});
-      a.appendChild(ul);a.appendChild(h('p',s.description));a.appendChild(h('a','Enrol',{'class':'more',href:enrol(s)}));g.appendChild(a);});
-      var m=q('#count-msg');if(m)m.textContent='Showing '+subs.length+' subject'+(subs.length===1?'':'s');}
+    if(g){
+      g.classList.add('prose-sheet');
+      g.textContent='';
+      sorted.forEach(function(s){
+        var a=h('article',null,{'class':'prose-entry card-plain',id:s.slug,'data-levels':s.levels.join(' ')});
+        var meta=h('div',null,{'class':'prose-meta'});
+        meta.appendChild(h('span',s.category||'Article',{'class':'prose-badge'}));
+        var dt=fmtDate(s.date);if(dt)meta.appendChild(h('span',dt,{'class':'prose-date'}));
+        s.levels.forEach(function(l){if(L[l])meta.appendChild(h('span',L[l].short,{'class':'prose-tag'}));});
+        a.appendChild(meta);
+        a.appendChild(h('h3',s.title,{'class':'prose-title'}));
+        a.appendChild(h('div',s.description,{'class':'prose-body'}));
+        g.appendChild(a);
+      });
+      var m=q('#count-msg');if(m)m.textContent='Showing '+sorted.length+' entr'+(sorted.length===1?'y':'ies');
+    }
     var hg=q('#home-subjects');
-    if(hg){hg.textContent='';subs.forEach(function(s){var c=h('div',null,{'class':'card'});c.appendChild(h('h3',s.title));c.appendChild(h('p',s.description));c.appendChild(h('a','View course',{'class':'more',href:'subjects.html#'+s.slug}));hg.appendChild(c);});}
+    if(hg){hg.textContent='';sorted.forEach(function(s){var c=h('div',null,{'class':'card'});c.appendChild(h('h3',s.title));c.appendChild(h('p',s.description));c.appendChild(h('a','Read more',{'class':'more',href:'subjects.html#'+s.slug}));hg.appendChild(c);});}
     qa('fieldset[data-subjects]').forEach(function(f){
       qa('fieldset[data-subjects] .opt').forEach(function(o){o.remove();});
       subs.forEach(function(s){var l=h('label',null,{'class':'opt'});var i=h('input',null,{type:'checkbox',name:'Subjects',value:s.title});l.appendChild(i);l.appendChild(document.createTextNode(' '+s.title));f.appendChild(l);});});
@@ -61,35 +89,48 @@
   }
 
   function courses(items){
-    var g=q('#course-grid');if(!g)return;g.textContent='';
-    items.forEach(function(c){
-      var lv=c.levels||[],a=h('article',null,{'class':'card','data-levels':lv.join(' ')}),im=pic(c.image,c.title);
+    var g=q('#course-grid');if(!g)return;
+    g.classList.add('prose-sheet');
+    g.textContent='';
+    var sorted=latestFirst(items);
+    sorted.forEach(function(c){
+      var lv=c.levels||[],a=h('article',null,{'class':'prose-entry card-plain','data-levels':lv.join(' ')}),im=pic(c.image,c.title);
       if(im)a.appendChild(im);
-      a.appendChild(h('h3',c.title));
-      var ul=h('ul',null,{'class':'tags'});lv.forEach(function(l){if(L[l])ul.appendChild(h('li',L[l].short));});a.appendChild(ul);
-      a.appendChild(h('p',c.description));
+      var meta=h('div',null,{'class':'prose-meta'});
+      meta.appendChild(h('span',c.category||'Article',{'class':'prose-badge'}));
+      if(c.subject)meta.appendChild(h('span',c.subject,{'class':'prose-tag'}));
+      var dt=fmtDate(c.date);if(dt)meta.appendChild(h('span',dt,{'class':'prose-date'}));
+      lv.forEach(function(l){if(L[l])meta.appendChild(h('span',L[l].short,{'class':'prose-tag'}));});
+      a.appendChild(meta);
+      a.appendChild(h('h3',c.title,{'class':'prose-title'}));
+      a.appendChild(h('div',c.description,{'class':'prose-body'}));
       if(c.details)a.appendChild(h('p',c.details,{'class':'meta'}));
-      a.appendChild(h('a','Enrol',{'class':'more',href:'enrol.html?subject='+encodeURIComponent(c.subject||c.title)+(lv.length===1&&L[lv[0]]?'&type='+encodeURIComponent(L[lv[0]].label):'')}));
-      g.appendChild(a);});
-    var m=q('#count-msg');if(m)m.textContent='Showing '+items.length+' course'+(items.length===1?'':'s');
-    if(!items.length)g.appendChild(h('p','No courses have been added yet.'));
+      g.appendChild(a);
+    });
+    var m=q('#count-msg');if(m)m.textContent='Showing '+sorted.length+' entr'+(sorted.length===1?'y':'ies');
+    if(!sorted.length)g.appendChild(h('p','No entries have been added yet.'));
   }
 
   function updates(items){
-    var g=q('#update-grid');if(!g)return;g.textContent='';
-    items.slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));}).forEach(function(p){
-      var a=h('article',null,{'class':'card'}),im=pic(p.image,p.title);
+    var g=q('#update-grid');if(!g)return;
+    g.classList.add('prose-sheet');
+    g.textContent='';
+    var sorted=latestFirst(items);
+    sorted.forEach(function(p){
+      var a=h('article',null,{'class':'prose-entry card-plain'}),im=pic(p.image,p.title);
       if(im)a.appendChild(im);
-      if(p.type){var ul=h('ul',null,{'class':'tags'});ul.appendChild(h('li',p.type));a.appendChild(ul);}
-      a.appendChild(h('h3',p.title));
-      var meta=[];if(p.date){var d=new Date(p.date);if(!isNaN(d))meta.push(d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));}
-      if(p.author)meta.push(p.author);
-      if(meta.length)a.appendChild(h('p',meta.join(' | '),{'class':'meta'}));
-      a.appendChild(h('p',p.summary));
+      var meta=h('div',null,{'class':'prose-meta'});
+      meta.appendChild(h('span',p.type||'Article',{'class':'prose-badge'}));
+      var dt=fmtDate(p.date);if(dt)meta.appendChild(h('span',dt,{'class':'prose-date'}));
+      if(p.author)meta.appendChild(h('span',p.author,{'class':'prose-tag'}));
+      a.appendChild(meta);
+      a.appendChild(h('h3',p.title,{'class':'prose-title'}));
+      a.appendChild(h('div',p.summary,{'class':'prose-body'}));
       var u=safe(p.file)||safe(p.link);
-      if(u)a.appendChild(h('a',safe(p.file)?'Download':'Read more',{'class':'more',href:u,target:'_blank',rel:'noopener'}));
-      g.appendChild(a);});
-    if(!items.length)g.appendChild(h('p','No updates have been posted yet. Please check again soon.'));
+      if(u)a.appendChild(h('a',safe(p.file)?'Download document':'Read full document',{'class':'more',href:u,target:'_blank',rel:'noopener'}));
+      g.appendChild(a);
+    });
+    if(!sorted.length)g.appendChild(h('p','No updates have been posted yet. Please check again soon.'));
   }
 
   function papers(items){
@@ -109,20 +150,3 @@
       if(qp)row.appendChild(h('a','Question paper',{'class':'btn alt',href:qp,target:'_blank',rel:'noopener'}));
       if(ms)row.appendChild(h('a','Mark scheme',{'class':'btn alt',href:ms,target:'_blank',rel:'noopener'}));
       a.appendChild(row);g.appendChild(a);});
-    function apply(){var n=0;qa('#pp-grid .card').forEach(function(c){var ok=(!fq.value||c.dataset.q===fq.value)&&(!fs.value||c.dataset.s===fs.value)&&(!fy.value||c.dataset.y===fy.value);c.classList.toggle('hide',!ok);if(ok)n++;});if(m)m.textContent=n?'Showing '+n+' paper'+(n===1?'':'s'):'No papers match your choices.';}
-    [fq,fs,fy].forEach(function(s){s.addEventListener('change',apply);});
-    if(!items.length){g.appendChild(h('p','Past papers will be added here very soon. Please check again shortly.'));if(m)m.textContent='';}else apply();
-  }
-
-  Promise.all([get('site'),get('subjects'),get('courses'),get('updates'),get('pastpapers'),get('faq')]).then(function(d){
-    try{
-      if(d[0])site(d[0]);
-      if(d[1]&&d[1].items)subjects(d[1].items);
-      if(d[2]&&d[2].items)courses(d[2].items);
-      if(d[3]&&d[3].items)updates(d[3].items);
-      if(d[4]&&d[4].items)papers(d[4].items);
-      if(d[5]&&d[5].items)faq(d[5].items);
-    }catch(e){console.error('Content error',e);}
-    var s=document.createElement('script');s.src='script.js';document.body.appendChild(s);
-  });
-})();

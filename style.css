@@ -149,3 +149,85 @@ nav .dd>.acct-btn:hover{background:var(--pen);border-color:var(--pen);text-decor
 #ask{display:flex;gap:10px;padding:14px 18px;border-top:2px solid var(--ink);align-items:stretch}
 #ask textarea{flex:1;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;resize:vertical;color:var(--ink)}
 #ask .btn{cursor:pointer;font:inherit;font-weight:600}
+
+/* Prose-sheet layout for Subjects, Courses & Updates */
+.prose-sheet {
+  display: block;
+  max-width: 74ch;
+  margin-top: 26px;
+}
+
+.prose-entry {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  padding: 28px 0;
+  box-shadow: none;
+}
+
+.prose-entry:first-child {
+  padding-top: 8px;
+}
+
+.prose-entry:last-child {
+  border-bottom: 0;
+}
+
+.prose-entry.hide {
+  display: none;
+}
+
+.prose-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+.prose-badge {
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+}
+
+.prose-tag {
+  border: 1.5px solid var(--ink);
+  background: var(--white);
+  padding: 1px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.prose-date {
+  color: var(--ink2);
+  font-weight: 600;
+}
+
+.prose-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  margin: 0 0 12px;
+}
+
+.prose-body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+  max-width: 68ch;
+}
+
+.prose-entry img.thumb {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  margin-bottom: 16px;
+}

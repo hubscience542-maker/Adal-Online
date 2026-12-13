@@ -34,11 +34,18 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: Subject name, name: title, widget: string }
-              - { label: Short description, name: description, widget: text }
+              - label: Classification
+                name: category
+                widget: select
+                options: [Report, Article, Insight]
+                default: Article
+              - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: Prose content, name: description, widget: markdown }
               - label: Offered for
                 name: levels
                 widget: select
                 multiple: true
+                required: false
                 options:
                   - { label: Cambridge IGCSE, value: cambridge }
                   - { label: Edexcel IGCSE, value: edexcel }
@@ -57,6 +64,12 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: Course title, name: title, widget: string }
+              - label: Classification
+                name: category
+                widget: select
+                options: [Report, Article, Insight]
+                default: Article
+              - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
               - label: Subject
                 name: subject
                 widget: relation
@@ -70,11 +83,12 @@ collections:
                 name: levels
                 widget: select
                 multiple: true
+                required: false
                 options:
                   - { label: Cambridge IGCSE, value: cambridge }
                   - { label: Edexcel IGCSE, value: edexcel }
                   - { label: GCSE, value: gcse }
-              - { label: Description, name: description, widget: text }
+              - { label: Prose content, name: description, widget: markdown }
               - { label: Extra details (for example lessons or access period), name: details, widget: string, required: false }
               - { label: Picture, name: image, widget: image, required: false }
   - name: updates
@@ -91,10 +105,14 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Type, name: type, widget: select, options: [News, Announcement, Study tip, Article, Other], default: News }
+              - label: Classification
+                name: type
+                widget: select
+                options: [Report, Article, Insight]
+                default: Article
               - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: Author, name: author, widget: string, required: false }
-              - { label: Summary, name: summary, widget: text }
+              - { label: Prose content, name: summary, widget: markdown }
               - { label: Picture, name: image, widget: image, required: false }
               - { label: Upload a file (PDF or document), name: file, widget: file, required: false }
               - { label: Or link to read online, name: link, widget: string, required: false }
