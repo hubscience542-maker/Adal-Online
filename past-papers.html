@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past papers | Adal Online</title>
+<meta name="description" content="Free past examination papers for IGCSE and GCSE revision.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Adal Online</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="mt-icon" aria-hidden="true"></span><span class="mt-label">Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li><a href="courses.html">All courses</a></li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="past-papers.html">Past papers</a>
+      <a href="updates.html">Updates</a>
+      <a href="ai.html">Ask AI</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
+        <ul class="menu">
+          <li><a href="account.html#login">Log in</a></li>
+          <li><a href="account.html#signup">Sign up free</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Past Papers</h1>
+    <p><strong>Confidence is built through practice, and there is no better practice than the real thing.</strong></p>
+    <p>This library brings together examination papers from previous years, so that you can revise with purpose, test yourself under exam conditions and walk into your own examination knowing exactly what to expect. Every paper here is free for you to use.</p>
+    <div class="grid">
+      <div class="card"><h3>Know the format</h3><p>Become familiar with the structure, wording and style of genuine examination questions.</p></div>
+      <div class="card"><h3>Practise with purpose</h3><p>Work through complete papers against the clock and discover which topics deserve more attention.</p></div>
+      <div class="card"><h3>Mark with confidence</h3><p>Check your answers against the mark schemes and learn precisely how marks are awarded.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Find a paper</h2>
+    <div class="filters">
+      <label>Qualification <select id="pp-q"><option value="">All</option><option value="cambridge">Cambridge IGCSE</option><option value="edexcel">Edexcel IGCSE</option><option value="gcse">GCSE</option></select></label>
+      <label>Subject <select id="pp-s"><option value="">All</option></select></label>
+      <label>Year <select id="pp-y"><option value="">All</option></select></label>
+    </div>
+    <p id="count-msg" class="note" aria-live="polite"></p>
+    <p class="note">Need a calculator? Use the <strong>Calculator</strong> button at the bottom of the screen, or <a href="calculator.html" target="adal-calculator">open it in its own window</a> to keep it beside your paper.</p>
+    <div class="grid" id="pp-grid"><p>Papers are loading. If nothing appears, please refresh the page.</p></div>
+    <p class="note">Papers are provided for practice only. Copyright remains with the respective examination boards.</p>
+  </div>
+</section>
+<script src="calculator.js"></script>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Adal Online</strong><br>IGCSE and GCSE online lessons
+      <p class="social"><a data-social="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a data-social="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a data-social="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+    <div><a href="about.html">About</a> &nbsp; <a href="updates.html">Updates</a> &nbsp; <a href="past-papers.html">Past papers</a> &nbsp; <a href="calculator.html">Calculator</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Adal Online</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>
