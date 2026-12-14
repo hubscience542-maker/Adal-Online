@@ -34,12 +34,14 @@
         </ul>
       </div>
       <a href="past-papers.html">Past papers</a>
+      <a href="calculator.html">Calculator</a>
       <a href="updates.html">Updates</a>
       <a href="ai.html">Ask AI</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
         <ul class="menu">
+          <li><a href="dashboard.html">My learning</a></li>
           <li><a href="account.html#login">Log in</a></li>
           <li><a href="account.html#signup">Sign up free</a></li>
         </ul>
@@ -119,8 +121,9 @@
   if (window.netlifyIdentity) {
     window.netlifyIdentity.on("init", user => {
       if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
+        window.netlifyIdentity.on("login", user => {
+          const roles = (user && user.app_metadata && user.app_metadata.roles) || [];
+          document.location.href = roles.indexOf("learner") > -1 ? "dashboard.html" : "/admin/";
         });
       }
     });

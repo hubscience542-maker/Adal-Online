@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My learning | Adal Online</title>
+<meta name="description" content="Your Adal Online learner area.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Adal Online</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="mt-icon" aria-hidden="true"></span><span class="mt-label">Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li><a href="courses.html">All courses</a></li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="past-papers.html">Past papers</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="updates.html">Updates</a>
+      <a href="ai.html">Ask AI</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
+        <ul class="menu">
+          <li><a href="dashboard.html">My learning</a></li>
+          <li><a href="account.html#login">Log in</a></li>
+          <li><a href="account.html#signup">Sign up free</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1 id="hello">My learning</h1>
+    <p>Welcome back. Choose where you would like to continue.</p>
+    <p class="status" id="dash-msg" role="status"></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="tiles">
+      <a class="tile" href="subjects.html"><h3>Subjects</h3><p>Read the latest notes and posts for each subject.</p></a>
+      <a class="tile" href="courses.html"><h3>Courses</h3><p>Open and incoming courses, with their work.</p></a>
+      <a class="tile" href="past-papers.html"><h3>Past papers</h3><p>Practise with papers and mark schemes.</p></a>
+      <a class="tile" href="calculator.html"><h3>Calculator</h3><p>A scientific calculator for your homework.</p></a>
+      <a class="tile" href="ai.html"><h3>Ask AI</h3><p>Get help with a topic or a question.</p></a>
+      <a class="tile" href="updates.html"><h3>Updates</h3><p>News, reports and insights.</p></a>
+    </div>
+    <p style="margin-top:28px"><button class="linkbtn" id="dash-out" type="button">Log out</button> &nbsp; <a id="dash-admin" href="/admin/" hidden>Site admin</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var msg=document.getElementById('dash-msg');
+  function say(t){msg.textContent=t;msg.className='status show';}
+  var n=0;(function t(){
+    var id=window.netlifyIdentity;
+    if(!id){if(++n>40){say('The login service is not available right now. Please try again later.');return;}setTimeout(t,150);return;}
+    function check(u){
+      if(!u){location.replace('account.html#login');return;}
+      var nm=(u.user_metadata&&u.user_metadata.full_name)||u.email;document.getElementById('hello').textContent='Welcome, '+nm;
+      var r=(u.app_metadata&&u.app_metadata.roles)||[];if(r.indexOf('admin')>-1||r.indexOf('editor')>-1)document.getElementById('dash-admin').hidden=false;
+    }
+    id.on('init',check);id.on('logout',function(){location.replace('account.html#login');});
+    document.getElementById('dash-out').addEventListener('click',function(){id.logout();});
+    if(id.currentUser())check(id.currentUser());else setTimeout(function(){if(!id.currentUser())location.replace('account.html#login');},1500);
+  })();
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Adal Online</strong><br>IGCSE and GCSE online lessons
+      <p class="social"><a data-social="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a data-social="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a data-social="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+    <div><a href="about.html">About</a> &nbsp; <a href="updates.html">Updates</a> &nbsp; <a href="past-papers.html">Past papers</a> &nbsp; <a href="calculator.html">Calculator</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Adal Online</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

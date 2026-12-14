@@ -46,49 +46,85 @@
   }
   function typing(){var r=el('div','msg ai'),b=el('div','bub ai typing');for(var i=0;i<3;i++)b.appendChild(el('span','dot'));r.appendChild(b);box.appendChild(r);box.scrollTop=box.scrollHeight;return r;}
   function setStatus(on,extra){
-    statusEl.textContent=on?'AI assistant online. It uses our website and general knowledge.':'AI assistant offline'+(extra?' ('+extra+')':'')+'. Answers come from our website only.';
+    statusEl.textContent=on?'AI assistant online. It uses our website and general knowledge.':'AI assistant offline'+(extra?' ('+extra+')':'')+'. Answers come from our website and Wikipedia.';
     statusEl.className='ai-status '+(on?'on':'off');
   }
   function hint(status,code){var c=code||status;return c===401?'API key rejected':c===429?'out of credit or busy':c==='no_key'?'API key missing':(c===502||c===504||c===500||!c)?'the AI service did not respond in time':'error '+c;}
   function save(){try{sessionStorage.setItem(KEY,JSON.stringify(hist.slice(-20)));}catch(e){}}
   function restore(){try{var s=JSON.parse(sessionStorage.getItem(KEY)||'[]');if(s.length){box.textContent='';s.forEach(function(m){hist.push(m);add(m.role,m.content,m);});}}catch(e){}}
 
-  // ---- website search fallback
-  var STOP={the:1,and:1,for:1,are:1,you:1,what:1,how:1,can:1,does:1,with:1,this:1,that:1,have:1,your:1,our:1,which:1,about:1,when:1,where:1,who:1,why:1,please:1,tell:1,give:1,show:1,any:1,from:1,there:1,latest:1,available:1};
+  // ---- offline helper: answers from our own content, then Wikipedia, then trusted study sites
   var LV={cambridge:'Cambridge IGCSE',edexcel:'Edexcel IGCSE',gcse:'GCSE'};
-  function words(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!STOP[w];}).map(function(w){return w.length>3&&w.slice(-1)==='s'?w.slice(0,-1):w;});}
   function lv(a){return (a||[]).map(function(x){return LV[x]||x;}).join(', ');}
   function J(p){return fetch(p,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
-  function T(p){return fetch(p).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/<main>([\s\S]*?)<\/main>/i);return (m?m[1]:t).replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();}).catch(function(){return '';});}
-  function load(){
-    if(docs)return Promise.resolve(docs);
-    return Promise.all([J('data/subjects.json'),J('data/courses.json'),J('data/updates.json'),J('data/pastpapers.json'),J('content/faq.json'),J('content/site.json'),T('about.html'),T('index.html'),T('past-papers.html')]).then(function(r){
-      var d=[];
-      ((r[0]&&r[0].items)||[]).forEach(function(s){d.push({t:s.title,x:(s.excerpt||s.description||'')+' '+lv(s.levels),w:'Subjects page'});});
-      ((r[1]&&r[1].items)||[]).forEach(function(c){d.push({t:c.title,x:(c.status||'Open')+' course. '+(c.excerpt||'')+' '+(c.details||'')+' '+lv(c.levels),w:'Courses page'});});
-      ((r[2]&&r[2].items)||[]).forEach(function(u){d.push({t:u.title,x:(u.category||u.type||'')+' '+(u.date||'')+' '+(u.excerpt||u.summary||''),w:'Updates page'});});
-      ((r[3]&&r[3].items)||[]).forEach(function(p){d.push({t:(p.year||'')+' '+(p.subject||'')+' '+(p.title||''),x:(LV[p.qualification]||'')+' '+(p.session||'')+' past paper',w:'Past Papers page'});});
-      ((r[4]&&r[4].items)||[]).forEach(function(f){d.push({t:f.question,x:f.answer,w:'FAQ'});});
-      if(r[5])d.push({t:'Contact details',x:'Email '+(r[5].contact_email||r[5].email||'')+(r[5].phone&&!/0{9}$/.test(String(r[5].phone).replace(/\D/g,''))?'. Phone '+r[5].phone:'')+'',k:'contact email phone reach message',w:'Contact page'});
-      d.push({t:'How to enrol or sign up',x:'Open the Courses menu and choose a subject and qualification to reach the enrolment form. To create a free account, open the Account menu and choose Sign up free.',k:'enrol enrolment register join signup account',w:'Account page'});
-      [['About page',r[6]],['Home page',r[7]],['Past Papers page',r[8]]].forEach(function(pg){
-        (pg[1]||'').match(/[^.!?]+[.!?]?/g)||[];
-        var sents=(pg[1]||'').match(/[^.!?]+[.!?]+/g)||[],buf='';
-        sents.forEach(function(s){buf+=s;if(buf.length>260){d.push({t:pg[0],x:buf.trim(),w:pg[0]});buf='';}});
-        if(buf.trim())d.push({t:pg[0],x:buf.trim(),w:pg[0]});
-      });
-      docs=d;return d;
+  var raw=null;
+  function loadRaw(){
+    if(raw)return Promise.resolve(raw);
+    return Promise.all([J('data/subjects.json'),J('data/courses.json'),J('data/updates.json'),J('data/pastpapers.json'),J('content/faq.json'),J('content/site.json')]).then(function(r){
+      raw={subjects:(r[0]&&r[0].items)||[],courses:(r[1]&&r[1].items)||[],updates:(r[2]&&r[2].items)||[],papers:(r[3]&&r[3].items)||[],faq:(r[4]&&r[4].items)||[],site:r[5]||{}};
+      return raw;
     });
   }
+  function studyLinks(t){
+    var q=encodeURIComponent(t);
+    return '\n\nMore study resources:\n- Oak National Academy: https://www.google.com/search?q='+q+'+site%3Athenational.academy\n- CCEA: https://www.google.com/search?q='+q+'+site%3Accea.org.uk\n- BBC Bitesize: https://www.google.com/search?q='+q+'+site%3Abbc.co.uk%2Fbitesize';
+  }
+  function localSite(q,R){
+    var s=q.toLowerCase(),site=R.site||{},out;
+    var realPhone=site.phone&&!/0{9}$/.test(String(site.phone).replace(/\D/g,''));
+    if(/\b(contact|e-?mail|phone|call you|whatsapp|reach you)\b/.test(s))
+      return 'From our website:\nYou can reach us at '+(site.contact_email||site.email||'the Contact page')+(realPhone?' or on '+site.phone:'')+'. The Contact page also has a message form.';
+    if(/\b(price|fees?|cost|how much|payment|pay)\b/.test(s))
+      return 'From our website:\nFees are not listed on the website. Please send us a message on the Contact page and we will advise you.';
+    if(/\b(enrol|enroll|register|sign ?up|join|apply|create (an )?account)\b/.test(s))
+      return 'From our website:\n1. Open the Account menu and choose Sign up free, or open the Courses menu and choose a subject.\n2. Fill in the form with the learner\'s details.\n3. Our team reviews it, sets up the account and contacts you with the login details.';
+    if(/\b(log ?in|password|my account)\b/.test(s))
+      return 'From our website:\nOpen the Account menu and choose Log in. Use the email and password for your learner account. If you cannot get in, use "Can\'t log in? Ask us for help" on the Account page.';
+    if(/\bcalculator\b/.test(s))
+      return 'From our website:\nA scientific calculator is available from the Calculator button at the bottom of the Subjects, Courses and Past Papers pages, and as its own page in the menu.';
+    if(/\b(past papers?|exam papers?|mark schemes?)\b/.test(s)){
+      var p=R.papers.slice(0,5);
+      return 'From our website:\nThe Past Papers page lets you filter papers by qualification, subject and year.'+(p.length?'\nLatest papers:\n'+p.map(function(x){return '- '+x.year+' '+(x.subject||'')+' '+(x.title||'')+' ('+lv([x.qualification])+')';}).join('\n'):'\nNo papers have been added yet, but more are coming soon.');
+    }
+    if(/\b(updates?|news|announce\w*|reports?|insights?|articles?)\b/.test(s)){
+      var u=R.updates.slice(0,3);
+      return 'From our website:\n'+(u.length?'Latest updates:\n'+u.map(function(x){return '- '+(x.date||'')+' '+x.title+(x.category?' ('+x.category+')':'');}).join('\n'):'No updates have been posted yet.')+'\nSee the Updates page for everything.';
+    }
+    if(/\b(courses?|subjects?|offer|teach|classes|lessons)\b/.test(s)){
+      var c=R.courses.map(function(x){return '- '+x.title+' ['+(x.status||'Open')+'] ('+lv(x.levels)+')';});
+      var sb=R.subjects.filter(function(x){return x.offered!==false;}).map(function(x){return x.title;});
+      return 'From our website:\n'+(sb.length?'Subjects: '+sb.join(', ')+'.\n':'')+(c.length?'Courses:\n'+c.join('\n'):'')+'\nWe teach Cambridge IGCSE, Edexcel IGCSE and GCSE.';
+    }
+    var qw=s.replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w.length>3;}),best=null,bs=0;
+    R.faq.forEach(function(f){var t=(f.question+' '+f.answer).toLowerCase(),n=0;qw.forEach(function(w){if(t.indexOf(w)>-1)n++;});if(n>bs){bs=n;best=f;}});
+    if(best&&bs>=2)return 'From our website:\n'+best.question+'\n'+best.answer;
+    return null;
+  }
+  function topic(q){
+    return q.replace(/[?!.,]/g,' ').replace(/^\s*(please\s+)?(can you\s+)?(tell me|explain|describe|define|what is|what are|what's|who is|who was|who are|where is|how does|how do|why is|why do|give me|show me)\s+(about\s+)?/i,'')
+      .replace(/\b(simply|briefly|in detail|please)\b/ig,'').replace(/^\s*(a|an|the)\s+/i,'').replace(/\s+/g,' ').trim();
+  }
+  function wiki(q){
+    var t=topic(q);if(t.length<2)return Promise.resolve(null);
+    return fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(t)+'&srlimit=1&format=json&origin=*')
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var hit=d.query&&d.query.search&&d.query.search[0];if(!hit)return null;
+        return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title.replace(/ /g,'_'))).then(function(r){return r.json();}).then(function(x){
+          if(!x||!x.extract||x.type==='disambiguation')return null;
+          var ex=x.extract;if(ex.length>700)ex=ex.slice(0,700).replace(/\s+\S*$/,'')+'...';
+          return {title:x.title,text:ex,url:(x.content_urls&&x.content_urls.desktop&&x.content_urls.desktop.page)||''};
+        });
+      }).catch(function(){return null;});
+  }
   function local(q){
-    return load().then(function(d){
-      var qw=words(q);
-      var scored=d.map(function(x){var t=x.t.toLowerCase(),b=(x.t+' '+x.x+' '+(x.k||'')).toLowerCase(),s=0;qw.forEach(function(w){if(t.indexOf(w)>-1)s+=3;if(b.indexOf(w)>-1)s+=1;});return {x:x,s:s};})
-        .filter(function(o){return o.s>0;}).sort(function(a,b){return b.s-a.s;}).slice(0,3);
-      if(!qw.length||!scored.length)return 'I could not find that on our website, and the AI assistant is offline at the moment, so I cannot answer general questions right now. Please try again later or use the Contact page.';
-      var out='From our website:\n';
-      scored.forEach(function(o){var txt=o.x.x.replace(/\s+/g,' ').trim();if(txt.length>240)txt=txt.slice(0,237).replace(/\s+\S*$/,'')+'...';out+='\n- **'+o.x.t.trim()+'**: '+txt+' ('+o.x.w+')';});
-      return out;
+    return loadRaw().then(function(R){
+      var a=localSite(q,R);if(a)return a;
+      return wiki(q).then(function(w){
+        var t=topic(q)||q;
+        if(w)return 'From Wikipedia ('+w.title+'):\n'+w.text+(w.url?'\n\nRead more: '+w.url:'')+studyLinks(t);
+        return 'I could not find a reliable answer to that on our website or on Wikipedia, and the AI assistant is not connected right now. These trusted study sites may help:'+studyLinks(t).replace('\n\nMore study resources:','');
+      });
     });
   }
 

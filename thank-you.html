@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Adal Online</title>
+<meta name="description" content="Thank you for contacting Adal Online.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Adal Online</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="mt-icon" aria-hidden="true"></span><span class="mt-label">Menu</span></button>
+    <nav aria-label="Main" id="site-nav">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Courses</button>
+        <ul class="menu">
+          <li><a href="courses.html">All courses</a></li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">IGCSE</button>
+            <ul class="menu">
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Edexcel</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Edexcel%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Edexcel%20IGCSE">Chemistry</a></li></ul></li>
+              <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">Cambridge</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=Cambridge%20IGCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=Cambridge%20IGCSE">Chemistry</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="dd sub"><button class="dd-btn" type="button" aria-expanded="false">GCSE</button><ul class="menu"><li><a href="enrol.html?subject=Mathematics&amp;type=GCSE">Mathematics</a></li><li><a href="enrol.html?subject=Chemistry&amp;type=GCSE">Chemistry</a></li></ul></li>
+        </ul>
+      </div>
+      <a href="past-papers.html">Past papers</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="updates.html">Updates</a>
+      <a href="ai.html">Ask AI</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
+        <ul class="menu">
+          <li><a href="dashboard.html">My learning</a></li>
+          <li><a href="account.html#login">Log in</a></li>
+          <li><a href="account.html#signup">Sign up free</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <h1 id="ty-title">Thank you</h1>
+    <p id="ty-text">We have received your details.</p>
+    <div id="ty-wa"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>While you wait</h2>
+    <div class="tiles">
+      <a class="tile" href="subjects.html"><h3>Subjects</h3><p>Read the latest posts for each subject.</p></a>
+      <a class="tile" href="courses.html"><h3>Courses</h3><p>See courses that are open and incoming.</p></a>
+      <a class="tile" href="past-papers.html"><h3>Past papers</h3><p>Practise with papers and mark schemes.</p></a>
+      <a class="tile" href="ai.html"><h3>Ask AI</h3><p>Get help with a topic or a question.</p></a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var M={
+    signup:['Thank you for registering','We have received your details. Our team will review them, set up your learner account and contact you with your login details. Please keep an eye on your email or phone.'],
+    enrol:['Your enrolment request has been received','We will contact you to confirm your place and to share the next steps.'],
+    contact:['Thank you for your message','We have received it and will reply as soon as we can.'],
+    help:['We have received your request for help','We will get back to you shortly so that you can get into your account.']
+  };
+  var k=new URLSearchParams(location.search).get('for'),m=M[k]||['Thank you','We have received your details.'];
+  document.getElementById('ty-title').textContent=m[0];document.getElementById('ty-text').textContent=m[1];
+  var sent=null;try{sent=JSON.parse(sessionStorage.getItem('adal_sent')||'null');}catch(e){}
+  var tries=0,iv=setInterval(function(){
+    if(window.SCHOOL_WHATSAPP===undefined&&++tries<25)return;clearInterval(iv);
+    var n=window.waNumber?window.waNumber():'';if(!n||!sent)return;
+    var a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.textContent='Also send these details on WhatsApp';
+    a.href='https://wa.me/'+n+'?text='+encodeURIComponent(sent.subject+'\n'+sent.lines.join('\n'));
+    document.getElementById('ty-wa').appendChild(a);
+  },150);
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div><strong>Adal Online</strong><br>IGCSE and GCSE online lessons
+      <p class="social"><a data-social="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a data-social="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a><a data-social="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+    <div><a href="about.html">About</a> &nbsp; <a href="updates.html">Updates</a> &nbsp; <a href="past-papers.html">Past papers</a> &nbsp; <a href="calculator.html">Calculator</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="/privacy-policy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms</a></div>
+    <div>&copy; 2026 Adal Online</div>
+  </div>
+</footer>
+<script src="content.js"></script>
+</body>
+</html>

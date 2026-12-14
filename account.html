@@ -7,6 +7,7 @@
 <meta name="description" content="Log in to your Adal Online account or create a free account.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
 <header>
@@ -29,12 +30,14 @@
         </ul>
       </div>
       <a href="past-papers.html">Past papers</a>
+      <a href="calculator.html">Calculator</a>
       <a href="updates.html">Updates</a>
       <a href="ai.html">Ask AI</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
         <ul class="menu">
+          <li><a href="dashboard.html">My learning</a></li>
           <li><a href="account.html#login">Log in</a></li>
           <li><a href="account.html#signup">Sign up free</a></li>
         </ul>
@@ -63,30 +66,31 @@
     </div>
 
     <div class="panel" id="panel-login">
-      <form class="form login" id="login" action="/wp-login.php" method="post">
+      <div class="form login" id="login">
         <h2>Log in</h2>
-        <label for="lu">Email or username</label>
-        <input id="lu" type="text" name="log" autocomplete="username">
-        <label for="lp">Password</label>
-        <div class="pw"><input id="lp" type="password" name="pwd" autocomplete="current-password"><button class="showpw" type="button" aria-controls="lp">Show</button></div>
-        <p class="warn" id="caps">Caps Lock is on.</p>
-        <label class="opt"><input type="checkbox" name="rememberme" value="forever"> Keep me logged in</label>
-        <label class="opt"><input type="checkbox" id="rem"> Remember my username on this device</label>
-        <input type="hidden" name="redirect_to" value="/dashboard/">
-        <button class="btn" type="submit">Log in</button>
+        <p>Log in with the email and password of your learner account.</p>
+        <div id="login-in">
+          <button class="btn" type="button" id="open-login">Log in</button>
+          <p class="note">Your login details are sent to you by email once your registration is approved. Follow the link in that email to choose your password. New here? <a href="#signup">Create a free account</a></p>
+        </div>
+        <div id="login-out" hidden>
+          <p>You are logged in as <strong id="who"></strong>.</p>
+          <a class="btn" href="dashboard.html">Go to my learning</a>
+          <button class="linkbtn" type="button" id="logout">Log out</button>
+        </div>
         <p class="status" role="status"></p>
-        <p class="note"><a href="/wp-login.php?action=lostpassword">Forgot your password?</a><br>New here? <a href="#signup">Create a free account</a></p>
-      </form>
+      </div>
       <details class="help">
         <summary>Can't log in? Ask us for help</summary>
-        <form class="form" data-mail="Login help request">
+        <form class="form" name="login-help" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-mail="Login help request" data-kind="help">
+<input type="hidden" name="form-name" value="login-help">
           <label for="hn">Your name</label>
           <input id="hn" type="text" name="Name" required autocomplete="name">
           <label for="hc">Email or phone number</label>
           <input id="hc" type="text" name="Contact" required>
           <label for="hw">What do you need help with?</label>
           <select id="hw" name="Help with" required><option value="">Choose</option><option>I forgot my password</option><option>I have not received my login details</option><option>Something else</option></select>
-          <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
           <button class="btn" type="submit">Send help request</button>
           <p class="status" role="status"></p>
           <p class="note">We will never ask for your password. Please never send it to us.</p>
@@ -95,7 +99,9 @@
     </div>
 
     <div class="panel" id="panel-signup" hidden>
-      <form class="form" data-mail="New learner registration">
+      <form class="form" name="registration" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-mail="New learner registration" data-kind="signup">
+<input type="hidden" name="form-name" value="registration">
+<input type="hidden" name="Subjects chosen" value="">
         <h2>Create your free account</h2>
         <p>Tell us about the learner. We will review your details, set up your account and contact you with your login details.</p>
         <label for="rn">Learner full name</label>
@@ -123,7 +129,7 @@
         <label for="rg">Parent or guardian phone or email</label>
         <input id="rg" type="text" name="Parent or guardian contact">
         <label class="opt"><input type="checkbox" name="Consent" value="Yes" required> I agree that the school may contact me about this registration.</label>
-        <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn" type="submit">Create my account</button>
         <p class="status" role="status"></p>
         <p class="note">Already registered? <a href="#login">Log in</a>. Please do not send passwords through this form.</p>

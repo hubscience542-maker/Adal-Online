@@ -29,12 +29,14 @@
         </ul>
       </div>
       <a href="past-papers.html">Past papers</a>
+      <a href="calculator.html">Calculator</a>
       <a href="updates.html">Updates</a>
       <a href="ai.html">Ask AI</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <div class="dd acct"><button class="dd-btn acct-btn" type="button" aria-expanded="false">Account</button>
         <ul class="menu">
+          <li><a href="dashboard.html">My learning</a></li>
           <li><a href="account.html#login">Log in</a></li>
           <li><a href="account.html#signup">Sign up free</a></li>
         </ul>
@@ -51,7 +53,9 @@
 </section>
 <section class="band">
   <div class="wrap">
-    <form class="form" data-mail="New enrolment">
+    <form class="form" name="enrolment" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-mail="New enrolment" data-kind="enrol">
+<input type="hidden" name="form-name" value="enrolment">
+<input type="hidden" name="Subjects chosen" value="">
       <label for="n">Student full name</label>
       <input id="n" type="text" name="Student name" required autocomplete="name">
       <label for="c">Class</label>
@@ -72,7 +76,7 @@
       </fieldset>
       <label for="e">Email or phone number</label>
       <input id="e" type="text" name="Contact" required autocomplete="email">
-      <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn" type="submit">Send enrolment</button>
       <p class="status" role="status"></p>
     </form>

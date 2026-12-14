@@ -79,22 +79,39 @@
   function intro(s){return (window.SCHOOL_INTROS&&window.SCHOOL_INTROS[s.key])||s.intro;}
   function plural(n){return n+' entr'+(n===1?'y':'ies');}
 
-  function subjects(subs){
-    subs.forEach(function(s){s.levels=s.levels||[];});
+  // Works out which subject dropdown an entry belongs in, even if its "subject" field is missing
+  function subjOf(s){
+    var v=String(s.subject||s.branch||'').toLowerCase().trim(),t=(String(s.title||'')+' '+String(s.excerpt||'')).toLowerCase(),i,k;
+    for(i=0;i<SUBJECTS.length;i++){k=SUBJECTS[i].name.toLowerCase();if(v&&(v===k||v.indexOf(k.slice(0,4))===0))return SUBJECTS[i].name;}
+    if(!v){for(i=0;i<SUBJECTS.length;i++){if(t.indexOf(SUBJECTS[i].name.toLowerCase().slice(0,4))>-1)return SUBJECTS[i].name;}}
+    return null;
+  }
+  function subjects(subs,failed){
+    subs=subs||[];
+    subs.forEach(function(s){s.levels=s.levels||[];s._sj=subjOf(s);});
     var box=q('#subject-branches');
     if(box){
       box.textContent='';var total=0;
       SUBJECTS.forEach(function(sj,i){
-        var list=latestFirst(subs.filter(function(s){return s.subject===sj.name;}));total+=list.length;
+        var list=latestFirst(subs.filter(function(s){return s._sj===sj.name;}));total+=list.length;
         var d=h('details',null,{'class':'branch',id:slug(sj.name)});
         if(i===0)d.setAttribute('open','');
         var sm=h('summary');sm.appendChild(h('span',sj.name,{'class':'branch-title'}));sm.appendChild(h('span',plural(list.length),{'class':'branch-count'}));d.appendChild(sm);
         d.appendChild(h('p',intro(sj),{'class':'branch-intro'}));
         var sheet=h('div',null,{'class':'prose-sheet'});
         list.forEach(function(s){sheet.appendChild(prose({levels:s.levels,cat:s.category||'Article',tags:lvTags(s.levels),date:s.date,title:s.title,image:s.image,html:s.body_html,text:s.description}));});
-        if(!list.length)sheet.appendChild(h('p','No entries yet. New '+sj.name+' entries will appear here.',{'class':'note'}));
+        if(!list.length)sheet.appendChild(h('p',failed?'The entries could not be loaded just now. Please refresh the page.':'No entries yet. New '+sj.name+' entries will appear here.',{'class':'note'}));
         d.appendChild(sheet);box.appendChild(d);
       });
+      var rest=latestFirst(subs.filter(function(s){return !s._sj;}));
+      if(rest.length){
+        total+=rest.length;
+        var dm=h('details',null,{'class':'branch',id:'more-posts'}),sm2=h('summary');
+        sm2.appendChild(h('span','More posts',{'class':'branch-title'}));sm2.appendChild(h('span',plural(rest.length),{'class':'branch-count'}));dm.appendChild(sm2);
+        var sh2=h('div',null,{'class':'prose-sheet'});
+        rest.forEach(function(s){sh2.appendChild(prose({levels:s.levels,cat:s.category||'Article',tags:lvTags(s.levels),date:s.date,title:s.title,image:s.image,html:s.body_html,text:s.description}));});
+        dm.appendChild(sh2);box.appendChild(dm);
+      }
       var m=q('#count-msg');if(m)m.textContent='Showing '+plural(total);
       if(location.hash){var t=q(location.hash);if(t&&t.tagName==='DETAILS')t.setAttribute('open','');}
     }
@@ -178,7 +195,7 @@
   Promise.all([get('site'),get('subjects'),get('courses'),get('updates'),get('pastpapers'),get('faq')]).then(function(d){
     try{
       if(d[0])site(d[0]);
-      if(d[1]&&d[1].items)subjects(d[1].items);
+      subjects(d[1]&&d[1].items,!(d[1]&&d[1].items));
       if(d[2]&&d[2].items)courses(d[2].items);
       if(d[3]&&d[3].items)updates(d[3].items);
       if(d[4]&&d[4].items)papers(d[4].items);

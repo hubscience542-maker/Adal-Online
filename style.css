@@ -364,3 +364,14 @@ header.nav-open .mt-icon:after{top:0;transform:rotate(-45deg)}
   #ask .btn{width:100%}
   .calc-panel{right:12px;left:12px;width:auto;bottom:70px}
 }
+
+
+/* v6: tidy images inside entries */
+.prose-entry .prose-body img,.prose-entry img.thumb,.card img.thumb{display:block;width:auto;max-width:min(100%,340px);max-height:300px;height:auto;object-fit:contain;margin:12px 0;border:0;border-radius:8px}
+.prose-entry img.thumb{max-height:240px;max-width:min(100%,420px)}
+/* v6: learner dashboard tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px 34px;margin-top:22px}
+.tile{display:block;text-decoration:none;color:inherit;border-top:3px solid var(--ink);padding-top:12px}
+.tile h3{margin:0 0 4px}
+.tile p{margin:0;color:var(--ink2);font-size:.95rem;max-width:none}
+.tile:hover h3{text-decoration:underline}

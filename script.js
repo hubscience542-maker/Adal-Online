@@ -30,11 +30,9 @@
   }
 })();
 
-// enrolment and contact forms: send to the school email
+// forms: sent with Netlify Forms, then the learner is taken to a thank-you page
 (function(){
-  var TO=window.SCHOOL_EMAIL||'mahdiyussuf11@gmail.com';
-  var params=new URLSearchParams(location.search),pre=params.get('subject');
-  var ty=params.get('type');
+  var params=new URLSearchParams(location.search),pre=params.get('subject'),ty=params.get('type');
   if(ty){document.querySelectorAll('input[name="School type"]').forEach(function(r){if(r.value===ty)r.checked=true;});}
   if(pre){document.querySelectorAll('input[name="Subjects"]').forEach(function(b){if(b.value===pre)b.checked=true;});}
   function h2(t,x){var e=document.createElement(t);e.textContent=x;return e;}
@@ -43,32 +41,35 @@
     function say(t,err){status.textContent=t;status.className='status show'+(err?' err':'');}
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      if(form.querySelector('input[name="Subjects"]')&&!form.querySelector('input[name="Subjects"]:checked')){say('Please choose at least one subject.',true);return;}
+      var chosen=form.querySelectorAll('input[name="Subjects"]:checked');
+      if(form.querySelector('input[name="Subjects"]')&&!chosen.length){say('Please choose at least one subject.',true);return;}
+      var sc=form.querySelector('input[name="Subjects chosen"]');
+      if(sc)sc.value=Array.prototype.map.call(chosen,function(c){return c.value;}).join(', ');
       if(form.querySelector('.hp input').value)return;
-      var data={},lines=[],fd=new FormData(form);
-      fd.forEach(function(v,k){if(k==='_honey')return;data[k]=data[k]?data[k]+', '+v:v;});
-      Object.keys(data).forEach(function(k){lines.push(k+': '+data[k]);});
-      var subject=form.dataset.mail;
-      var to=form.dataset.to==='contact'?(window.SCHOOL_CONTACT_EMAIL||'hubscience542@gmail.com'):TO;
-      data._subject=subject;data._template='table';data._captcha='false';
+      var fd=new FormData(form),body=new URLSearchParams(),lines=[],seen={};
+      fd.forEach(function(v,k){body.append(k,v);if(k==='form-name'||k==='bot-field'||k==='Subjects chosen')return;seen[k]=seen[k]?seen[k]+', '+v:v;});
+      Object.keys(seen).forEach(function(k){lines.push(k+': '+seen[k]);});
+      var subject=form.dataset.mail,kind=form.dataset.kind||'contact';
+      var to=(kind==='contact'||kind==='help')?(window.SCHOOL_CONTACT_EMAIL||'hubscience542@gmail.com'):(window.SCHOOL_EMAIL||'mahdiyussuf11@gmail.com');
       function wa(){
         var n=window.waNumber?window.waNumber():'';if(!n)return;
-        var a=h2('a','Also send on WhatsApp');a.className='btn wa';a.target='_blank';a.rel='noopener';
+        var a=h2('a','Send these details on WhatsApp too');a.className='btn wa';a.target='_blank';a.rel='noopener';
         a.href='https://wa.me/'+n+'?text='+encodeURIComponent(subject+'\n'+lines.join('\n'));
         status.appendChild(document.createElement('br'));status.appendChild(a);
       }
       var btn=form.querySelector('button[type=submit]');btn.disabled=true;say('Sending...');
-      fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json();})
-        .then(function(d){
-          if(d.success!=='true'&&d.success!==true)throw new Error('failed');
-          form.reset();say('Thank you. We have received your details and will contact you soon.');wa();
+      var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
+      fetch(form.getAttribute('action')||'/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString(),signal:ctl?ctl.signal:undefined})
+        .then(function(r){
+          if(!r.ok)throw new Error('http '+r.status);
+          try{sessionStorage.setItem('adal_sent',JSON.stringify({kind:kind,subject:subject,lines:lines}));}catch(x){}
+          location.href='thank-you.html?for='+encodeURIComponent(kind);
         })
         .catch(function(){
+          say('We could not send this online. Your email app will open with your details ready: please press send. If it does not open, email '+to+'.',true);wa();
           location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-          say('Your email app should open with your details ready. Press send to finish. If it does not open, email us at '+to+'.',true);wa();
         })
-        .then(function(){btn.disabled=false;});
+        .then(function(){clearTimeout(timer);btn.disabled=false;});
     });
   });
 })();
@@ -90,23 +91,24 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(shut);});
 })();
 
-// login page
+// login page: uses Netlify Identity
 (function(){
-  var f=document.getElementById('login');if(!f)return;
-  var st=f.querySelector('.status'),pw=f.querySelector('input[name=pwd]'),user=f.querySelector('input[name=log]');
-  var caps=document.getElementById('caps'),sb=f.querySelector('.showpw'),btn=f.querySelector('button[type=submit]');
+  var box=document.getElementById('login');if(!box)return;
+  var st=box.querySelector('.status'),inn=document.getElementById('login-in'),out=document.getElementById('login-out'),who=document.getElementById('who');
   function say(t,err){st.textContent=t;st.className='status show'+(err?' err':'');}
-  var rem=document.getElementById('rem');
-  try{var k=localStorage.getItem('school_user');if(k&&rem){user.value=k;rem.checked=true;}}catch(e){}
-  sb.addEventListener('click',function(){var h=pw.type==='password';pw.type=h?'text':'password';sb.textContent=h?'Hide':'Show';});
-  pw.addEventListener('keyup',function(e){caps.style.display=(e.getModifierState&&e.getModifierState('CapsLock'))?'block':'none';});
-  if(/login=failed/.test(location.search))say('Wrong email, username or password. Please try again.',true);
-  f.addEventListener('submit',function(e){
-    if(!user.value.trim()||!pw.value){e.preventDefault();say('Please enter your email or username and your password.',true);(user.value.trim()?pw:user).focus();return;}
-    try{if(rem&&rem.checked)localStorage.setItem('school_user',user.value.trim());else localStorage.removeItem('school_user');}catch(e){}
-    btn.textContent='Signing in...';btn.disabled=true;say('Signing you in...');
+  function dest(u){var r=(u&&u.app_metadata&&u.app_metadata.roles)||[];return(r.indexOf('admin')>-1||r.indexOf('editor')>-1)?'/admin/':'dashboard.html';}
+  function wait(cb){var n=0;(function t(){if(window.netlifyIdentity)return cb(window.netlifyIdentity);if(++n>40)return cb(null);setTimeout(t,150);})();}
+  wait(function(id){
+    if(!id){say('The login service is not available right now. Please try again later, or use "Can\'t log in? Ask us for help".',true);return;}
+    function view(u){inn.hidden=!!u;out.hidden=!u;if(u)who.textContent=(u.user_metadata&&u.user_metadata.full_name)||u.email;}
+    id.on('init',view);
+    id.on('login',function(u){id.close();location.href=dest(u);});
+    id.on('logout',function(){view(null);});
+    id.on('error',function(){say('Something went wrong. Please check your details and try again.',true);});
+    view(id.currentUser());
+    document.getElementById('open-login').addEventListener('click',function(){id.open('login');});
+    document.getElementById('logout').addEventListener('click',function(){id.logout();});
   });
-  window.addEventListener('pageshow',function(){btn.textContent='Log in';btn.disabled=false;});
 })();
 
 // login / sign up switcher
